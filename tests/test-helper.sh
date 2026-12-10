@@ -143,6 +143,8 @@ meta="$(bash "$helper" metaconf redact)"
 expect "metaconf hides PrivateKey" 'printf "%s" "$meta" | grep -q "PrivateKey = (hidden)" && ! printf "%s" "$meta" | grep -q PRIVSECRET123'
 expect "metaconf hides PresharedKey" 'printf "%s" "$meta" | grep -q "PresharedKey = (hidden)" && ! printf "%s" "$meta" | grep -q PSKSECRET456'
 expect "metaconf hides HeaderProtectionKey" 'printf "%s" "$meta" | grep -q "HeaderProtectionKey = (hidden)" && ! printf "%s" "$meta" | grep -q HEADERSECRET789'
+expect "writeconf accepts AmneziaWG 3.x keys" '[ -f "$CONF/redact.conf" ]'
+expect "metaconf keeps RekeyAfterTime" 'printf "%s" "$meta" | grep -q "RekeyAfterTime = 100-120"'
 expect "metaconf keeps Address/DNS/MTU" \
   'printf "%s" "$meta" | grep -q "Address = 10.9.9.9/32" && printf "%s" "$meta" | grep -q "DNS = 9.9.9.9" && printf "%s" "$meta" | grep -q "MTU = 1280"'
 

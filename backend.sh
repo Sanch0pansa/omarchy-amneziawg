@@ -415,7 +415,9 @@ cmd_rename() {
 # import: parse awg-quick/wg-quick config text, emit canonical text, hand it
 # to the helper. Hooks (PreUp/PostUp/...) are rejected with a clear message.
 # AmneziaWG obfuscation keys (Jc Jmin Jmax S1..S4 H1..H4 I1..I5) pass through
-# verbatim under canonical casing.
+# verbatim under canonical casing, and so do the AmneziaWG 3.x keys
+# (HeaderProtectionKey, Rekey*/Reject*/Keepalive timeouts, MaxHandshakeAttempts,
+# RandomTrailers, DisableCookies).
 # ---------------------------------------------------------------------------
 PK="" PORT="" MTU="" FWMARK="" TABLE=""
 ADDR4="" ADDR6="" DNS4="" DNS6="" DNSSEARCH=""
@@ -523,7 +525,7 @@ parse_config() {
           randomtrailers|disablecookies)
             [[ "${value,,}" == on || "${value,,}" == off || "$value" == 0 || "$value" == 1 ]] || die "Invalid $key: $value"
             case "${key,,}" in randomtrailers) canon=RandomTrailers ;; *) canon=DisableCookies ;; esac
-            AWG_PARAMS+=("$canon = $value") ;;
+            AWG_PARAMS+=("$canon = ${value,,}") ;;
           i1|i2|i3|i4|i5)
             [[ "$value" =~ ^[0-9a-zA-Z\<\>x[:space:]]+$ ]] ||
               die "Invalid $key value: unexpected characters"
@@ -552,7 +554,8 @@ parse_config() {
           endpoint)
             P_ENDPOINT="$value" ;;
           persistentkeepalive)
-            is_num "$value" || die "Invalid PersistentKeepalive: $value"
+            # AmneziaWG 3.x accepts a "lo-hi" range here as well as a plain value.
+            is_num_or_range "$value" || die "Invalid PersistentKeepalive: $value"
             P_KA="$value" ;;
           *)
             die "Unsupported [Peer] key: $key" ;;

@@ -206,7 +206,7 @@ parameters `Jc`, `Jmin`, `Jmax`, `S1`–`S4`, `H1`–`H4`, `I1`–`I5`,
 `RandomTrailers` and `DisableCookies` — passed through under canonical casing.
 AWG 3.1 parameters require compatible `awg` and `awg-quick` tools. Under `[Peer]`:
 `PublicKey`, `PresharedKey`, `AllowedIPs`, `Endpoint`,
-`PersistentKeepalive`. Hook directives and unknown keys are rejected
+`PersistentKeepalive` (a value or a `lo-hi` range). Hook directives and unknown keys are rejected
 outright — silently dropping them would lie about what the tunnel does. A
 rejected import changes nothing.
 

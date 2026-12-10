@@ -9,7 +9,7 @@
 set -uf
 echo "helper $*" >> "$FAKE_DIR/log"
 
-# Redact PrivateKey/PresharedKey values, mirroring the real helper.
+# Redact PrivateKey/PresharedKey/HeaderProtectionKey values, mirroring the real helper.
 redact() {
   awk '{
     e = index($0, "=")
